@@ -1,0 +1,117 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --void: #04090b;
+  --vital: #2fe0a0;
+  --pulse: #ff6f7d;
+  --neuro: #9d8cff;
+  --clinical: #42c8ff;
+  --ghost: #e6efe9;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--void);
+  color: var(--ghost);
+}
+
+body {
+  background-color: #04090b;
+  background-image:
+    radial-gradient(ellipse 1100px 640px at 12% -8%, rgba(47, 224, 160, 0.14), transparent 60%),
+    radial-gradient(ellipse 980px 540px at 90% 2%, rgba(66, 200, 255, 0.10), transparent 62%),
+    radial-gradient(ellipse 1000px 600px at 78% 96%, rgba(157, 140, 255, 0.11), transparent 60%),
+    radial-gradient(ellipse 1240px 700px at 28% 118%, rgba(255, 111, 125, 0.09), transparent 60%);
+  font-family: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: 0.005em;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection { background: rgba(47, 224, 160, 0.35); color: #f3fff8; }
+
+.display { font-family: "Sora", ui-sans-serif, system-ui, sans-serif; font-weight: 700; letter-spacing: -0.02em; }
+.zh { font-family: "Noto Sans SC", sans-serif; font-weight: 500; letter-spacing: 0; }
+.label-mono {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  letter-spacing: 0.26em; text-transform: uppercase; font-size: 0.62rem; color: #93f3d1;
+}
+.mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
+
+.vital-text {
+  color: #93f3d1;
+  text-shadow: 0 0 24px rgba(47, 224, 160, 0.6), 0 0 70px rgba(19, 184, 126, 0.28);
+}
+.pulse-text {
+  color: #ffbcc3;
+  text-shadow: 0 0 22px rgba(255, 111, 125, 0.55);
+}
+.neuro-text {
+  color: #d3caff;
+  text-shadow: 0 0 22px rgba(157, 140, 255, 0.55);
+}
+.clinical-text {
+  color: #a9e7ff;
+  text-shadow: 0 0 22px rgba(66, 200, 255, 0.55);
+}
+
+/* living instrument panel */
+.holo {
+  background: linear-gradient(155deg, rgba(25, 44, 36, 0.62), rgba(7, 16, 15, 0.92));
+  border: 1px solid rgba(147, 243, 209, 0.12);
+  backdrop-filter: blur(10px);
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+.holo:hover { border-color: rgba(47, 224, 160, 0.4); box-shadow: 0 0 40px -16px rgba(47, 224, 160, 0.5); }
+
+/* membrane / biosignal divider */
+.rule-life {
+  background: linear-gradient(90deg, transparent, rgba(47,224,160,0.65) 16%, rgba(66,200,255,0.5) 46%, rgba(157,140,255,0.5) 74%, rgba(255,111,125,0.45) 92%, transparent);
+}
+
+/* faint cellular grid backdrop */
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(147, 243, 209, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(147, 243, 209, 0.04) 1px, transparent 1px);
+  background-size: 46px 46px;
+}
+
+/* animated dash flow for membranes / connections / vessels */
+@keyframes flow { to { stroke-dashoffset: -36; } }
+.flow { stroke-dasharray: 4 8; animation: flow 1.4s linear infinite; }
+
+@keyframes pulseGlow { 0%,100% { opacity: 0.45; } 50% { opacity: 1; } }
+.pulse-anim { animation: pulseGlow 2.4s ease-in-out infinite; }
+
+/* heartbeat — for vital signs */
+@keyframes beat { 0%,100% { transform: scale(1); } 14% { transform: scale(1.16); } 28% { transform: scale(1); } 42% { transform: scale(1.1); } 56% { transform: scale(1); } }
+.beat { animation: beat 1.6s ease-in-out infinite; transform-origin: center; }
+
+@keyframes drift { 0% { transform: translateY(0); } 50% { transform: translateY(-10px); } 100% { transform: translateY(0); } }
+.drift { animation: drift 7s ease-in-out infinite; }
+
+@keyframes riseIn { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
+.rise-in { animation: riseIn 0.9s cubic-bezier(0.2,0.7,0.2,1) both; }
+.lang-fade { animation: riseIn 0.42s ease both; }
+
+/* scanning ticker */
+@keyframes ticker { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+.ticker { animation: ticker 40s linear infinite; }
+
+/* slow rotation for orbital rhythms / clocks */
+@keyframes spinslow { to { transform: rotate(360deg); } }
+.spin-slow { animation: spinslow 24s linear infinite; transform-origin: center; }
+
+/* breathing — slow expand/contract for calm wellness elements */
+@keyframes breathe { 0%,100% { transform: scale(1); opacity: 0.8; } 50% { transform: scale(1.04); opacity: 1; } }
+.breathe { animation: breathe 6s ease-in-out infinite; transform-origin: center; }
+
+/* blinking caret */
+@keyframes blink { 0%,49% { opacity: 1; } 50%,100% { opacity: 0; } }
+.caret { animation: blink 1s step-end infinite; }
+
+::-webkit-scrollbar { width: 10px; background: #04090b; }
+::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #11201b, #192c24); border-radius: 5px; }
+::-webkit-scrollbar-thumb:hover { background: #13b87e; }
